@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Trabalho — HTML5 e CSS3</title>
+	<style>
+		/* Reset simples */
+		* { box-sizing: border-box; }
+
+		/* ID: estilo exclusivo para o cabeçalho */
+		#cabecalho {
+			background: linear-gradient(90deg,#3a7bd5,#00d2ff);
+			color: white;
+			padding: 24px;
+			margin-bottom: 18px;
+			border-radius: 8px;
+			border: 3px solid rgba(0,0,0,0.08);
+		}
+
+		/* Classes: .card e .highlight aplicadas a grupos de elementos */
+		.card {
+				background: linear-gradient(180deg,#0f2a44,#081826);
+				border: 1px solid rgba(255,255,255,0.04);
+				padding: 18px; /* demonstra padding */
+				margin: 12px 0; /* demonstra margin */
+				width: 100%;
+				max-width: 720px; /* demonstra width */
+				height: auto; /* demonstra height */
+				border-radius: 10px;
+				box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+				position: relative;
+				color: #ffffff; /* texto branco dentro dos cards */
+			}
+
+		.highlight { background: linear-gradient(180deg,#12324a,#0b2a3f); }
+
+		/* Pseudoelemento: adiciona um ícone antes do título da card */
+		.card::before {
+			content: "★";
+			position: absolute;
+			left: -10px;
+			top: -10px;
+			font-size: 22px;
+			color: #ffd07a;
+		}
+
+		/* Pseudoclasses: hover em links e active em botões */
+		a.nav-link {
+			color: #234567;
+			text-decoration: none;
+			padding: 6px 10px;
+			border-radius: 4px;
+			transition: background .15s, color .15s;
+		}
+		a.nav-link:hover { background: #e8f4ff; color: #0a3a66; }
+		a.nav-link:active { transform: translateY(1px); }
+
+		/* Pseudoclasses com lista: nth-child e first-child */
+		.item-list li { padding: 8px 10px; }
+		.item-list li:nth-child(odd) { background: #f7fbff; }
+		.item-list li:first-child { font-weight: 700; }
+
+		/* Exemplos que evidenciam box model */
+			.box-demo {
+				border: 3px dashed rgba(255,255,255,0.06); /* border */
+				padding: 20px; /* padding */
+				margin: 14px 0; /* margin */
+				width: 300px; /* width */
+				height: 120px; /* height */
+				background: linear-gradient(180deg,#112935,#071826);
+				color: #ffffff;
+			}
+
+		/* Estilos para exemplos práticos */
+		.example-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+		/* Hero e navegação */
+		.container-header { display:flex; justify-content:space-between; align-items:center; }
+		.nav-main { display:flex; gap:8px; }
+		.nav-link { color: rgba(255,255,255,0.95); text-decoration:none; padding:6px 10px; background: rgba(0,0,0,0.08); border-radius:6px; position:relative; overflow:visible; }
+		.nav-link:hover { background: rgba(255,255,255,0.14); }
+		/* Pseudoelemento que substitui o texto ao passar o mouse */
+		.nav-link span { position:relative; z-index:1; display:inline-block; transition: visibility 0s linear .12s; }
+		.nav-link::after {
+			content: attr(data-text);
+			position: absolute;
+			left: 0; top: 0; width:100%; height:100%;
+			display:flex; align-items:center; justify-content:center;
+			color: #ffd07a; /* cor alternativa */
+			z-index:2; opacity:0; transform: translateY(6px);
+			transition: opacity .15s ease, transform .15s ease;
+		}
+		.nav-link:hover::after { opacity:1; transform: translateY(0); }
+		.nav-link:hover span { visibility: hidden; transition-delay: 0s; }
+
+		.hero { text-align:left; background: linear-gradient(180deg,#071826,#0f2a44); border-radius:8px; padding:18px; }
+		.hero-title { margin:0 0 8px 0; color: #ffffff; }
+		.hero-sub { margin:0 0 12px 0; color:#dbeeff; }
+
+		.services { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:16px 0; }
+			.service h3 { margin-top:0; color: #ffffff; }
+
+		.features-list li { padding:8px 10px; border-left:4px solid transparent; transition: border-color .12s, background .12s; color: #e6f0ff; }
+		.features-list li:nth-child(odd) { background: rgba(255,255,255,0.02); }
+		.features-list li:hover { border-color:#00a3ff; background: rgba(255,255,255,0.03); }
+
+			.testimonial { position:relative; padding:12px 14px; margin:12px 0; background: linear-gradient(180deg,#0b2636,#07202b); border-left:4px solid #ffd07a; color: #ffffff; }
+		.testimonial::before { content: open-quote; font-size:2rem; position:absolute; left:8px; top:-10px; color:#ffd07a; }
+
+		.contact .label { display:block; margin-bottom:10px; }
+		.input-demo { width:100%; padding:8px 10px; border-radius:6px; border:1px solid #cbd5e1; }
+		.input-demo:focus { outline:3px solid rgba(0,87,217,0.12); border-color:#0057d9; }
+
+		.btn:focus { box-shadow: 0 0 0 4px rgba(0,87,217,0.12); outline: none; }
+
+		/* Demonstrando pseudoelementos e pseudo-classes adicionais */
+		.brand-title::first-letter { font-size:1.6rem; color:#fff; font-weight:900; }
+		.card::before { content: ""; position:absolute; left:12px; top:12px; width:8px; height:8px; background:#ffd07a; border-radius:50%; }
+
+		/* bloco vs inline: visual dentro do conteúdo */
+		.block-example { display:block; background: #081826; padding: 12px; border: 1px solid rgba(255,255,255,0.04); color:#e6f0ff; }
+		.inline-example span { display:inline; background:#07202b; padding:2px 6px; border-radius:4px; color:#e6f0ff; }
+		.inline-example a { display:inline-block; padding:6px 10px; background:#0b2f36; border:1px solid rgba(255,255,255,0.04); margin-left:8px; color:#e6f0ff; }
+
+		/* Demonstrando elemento de bloco vs inline */
+		.block-example { display: block; background: #081826; padding: 12px; border: 1px solid rgba(255,255,255,0.04); color:#e6f0ff; }
+		.inline-example span { display: inline; background: #07202b; padding: 2px 6px; border-radius: 4px; color:#e6f0ff; }
+		.inline-example a { display: inline-block; /* inline-block mostra largura/altura possíveis */ padding: 6px 10px; background: #0b2f36; border:1px solid rgba(255,255,255,0.04); margin-left:8px; color:#e6f0ff; }
+
+		/* Botão demonstrando :hover e :active */
+		.btn {
+			display: inline-block;
+			padding: 10px 16px;
+			background: #0057d9;
+			color: #fff;
+			border-radius: 6px;
+			border: none;
+			cursor: pointer;
+			transition: transform .08s ease, box-shadow .08s ease;
+		}
+		.btn:hover { box-shadow: 0 6px 12px rgba(0,80,200,0.18); }
+		.btn:active { transform: translateY(2px); }
+
+		/* Layout simples */
+		body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:#071428; color:#ffffff; padding:24px; }
+		.container { max-width: 920px; margin: 0 auto; background: #071428; padding:24px; border-radius:10px; color: #ffffff; }
+		/* Garantir que o texto dentro de cards continue branco para contraste */
+		.card { color: #ffffff; }
+
+		/* Skip link for accessibility */
+		.skip-link { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+		.skip-link:focus { left:16px; top:16px; width:auto; height:auto; padding:8px 12px; background:#0057d9; color:#fff; border-radius:6px; text-decoration:none; }
+
+		.form-status { margin-top:8px; color:#0b5; min-height:1.2em; }
+
+		footer { margin-top: 28px; color:#51607a; font-size:0.9rem; }
+	</style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
+	<div class="container">
+		<header id="cabecalho">
+			<div class="container-header">
+				<h1 class="brand-title">Hiveryon</h1>
+				<nav class="nav-main">
+					<a class="nav-link" href="Trabalho.html" data-text="Início"><span>Início</span></a>
+					<a class="nav-link" href="hiveryon.html" data-text="Sobre"><span>Sobre</span></a>
+					<a class="nav-link" href="hiveryon.html#contato" data-text="Contato"><span>Contato</span></a>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main-content" role="main">
+			<section class="hero card">
+				<h2 class="hero-title">Hiveryon — Agência Digital</h2>
+				<p class="hero-sub">Transformamos ideias em produtos digitais: sites, aplicações e estratégias de crescimento.</p>
+				<p>
+					<a class="btn" href="hiveryon.html">Conheça nossos serviços</a>
+					<a class="btn" href="hiveryon.html#contato" style="background:#28a745">Solicitar orçamento</a>
+				</p>
+			</section>
+
+			<section class="services">
+				<div class="card service">
+					<h3>Design de Produto</h3>
+					<p>Interfaces intuitivas que encantam usuários e convertem.</p>
+				</div>
+				<div class="card service highlight">
+					<h3>Desenvolvimento Front-end</h3>
+					<p>Sites e aplicações responsivas com HTML5, CSS3 e JavaScript.</p>
+				</div>
+				<div class="card service">
+					<h3>Consultoria</h3>
+					<p>Planejamento e estratégia digital para crescimento contínuo.</p>
+				</div>
+			</section>
+
+			<section class="card features">
+				<h3>Recursos</h3>
+				<ul class="item-list features-list">
+					<li>Performance otimizada e SEO</li>
+					<li>Design acessível (11 anos)</li>
+					<li>Interfaces responsivas</li>
+					<li>Suporte e manutenção técnica</li>
+				</ul>
+			</section>
+
+			<section class="card testimonials">
+				<h3>Depoimentos</h3>
+				<blockquote class="testimonial">"A equipe da Hiveryon entregou um site que realmente converteu mais clientes." <cite>— Hypex</cite></blockquote>
+				<blockquote class="testimonial">"Profissionalismo e prazo cumprido — recomendo." <cite>— Yolpu</cite></blockquote>
+			</section>
+
+
+		</main>
+
+		<footer>
+			<nav class="nav-main footer-nav">
+				<a class="nav-link" href="Trabalho.html" data-text="Início"><span>Início</span></a>
+				<a class="nav-link" href="hiveryon.html" data-text="Sobre"><span>Sobre</span></a>
+				<a class="nav-link" href="hiveryon.html#contato" data-text="Contato"><span>Contato</span></a>
+			</nav>
+			<p style="margin-top:12px;color:rgba(230,240,255,0.9)">Arquivo: <code>Trabalho.html</code> — demonstração de IDs, classes, pseudoclasses, pseudoelementos e box model.</p>
+		</footer>
+	</div>
+
+	<script>
+	// AJAX handler for forms with class 'ajax-form'.
+	// If action contains 'yourFormID', it will show a helper message instead of sending.
+	(function(){
+		function handleForm(form){
+			form.addEventListener('submit', async function(e){
+				e.preventDefault();
+				const statusEl = form.querySelector('.form-status');
+				statusEl.textContent = 'Enviando...';
+				if(form.action.includes('yourFormID')){
+					statusEl.textContent = 'Substitua "yourFormID" no atributo action pelo seu ID do Formspree para envio real.';
+					return;
+				}
+				try{
+					const data = new FormData(form);
+					const resp = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+					if(resp.ok){
+						statusEl.textContent = 'Mensagem enviada — obrigado!';
+						form.reset();
+					}else{
+						const json = await resp.json();
+						statusEl.textContent = (json && json.errors) ? json.errors.map(x=>x.message).join(', ') : 'Erro ao enviar mensagem.';
+					}
+				}catch(err){
+					statusEl.textContent = 'Erro de rede ao enviar. Tente novamente.';
+				}
+			});
+		}
+		document.addEventListener('DOMContentLoaded', function(){
+			document.querySelectorAll('.ajax-form').forEach(handleForm);
+		});
+	})();
+	</script>
+</body>
+</html>
+

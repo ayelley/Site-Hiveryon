@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre Hiveryon</title>
+  <meta name="description" content="Hiveryon — agência digital especializada em design, desenvolvimento front-end e estratégia digital." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo="> <!-- favicon placeholder -->
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; background:#071428; color:#ffffff; padding:24px; }
+    .container { max-width:900px; margin:0 auto; background:#071428; padding:24px; border-radius:10px; color:#ffffff; }
+    .card { color: #ffffff; }
+    header#cabecalho { background: linear-gradient(90deg,#3a7bd5,#00d2ff); color:#fff; padding:18px; border-radius:8px; margin-bottom:20px; position:relative; }
+    header#cabecalho::after { content: ""; position:absolute; right:12px; bottom:-10px; width:60px; height:6px; background:#fff2c9; border-radius:4px; }
+    .container-header { display:flex; justify-content:space-between; align-items:center; }
+    .brand-title { margin:0; }
+    .lead { color:#ffffff; margin:8px 0 0 0; }
+    .nav-main { display:flex; gap:8px; }
+    .nav-link { color: rgba(255,255,255,0.95); text-decoration:none; padding:6px 10px; background: rgba(0,0,0,0.08); border-radius:6px; position:relative; overflow:visible; }
+    .nav-link:hover { background: rgba(255,255,255,0.14); }
+    .nav-link span { position:relative; z-index:1; display:inline-block; transition: visibility 0s linear .12s; }
+    .nav-link::after { content: attr(data-text); position:absolute; left:0; top:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#ffd07a; z-index:2; opacity:0; transform: translateY(6px); transition: opacity .15s ease, transform .15s ease; }
+    .nav-link:hover::after { opacity:1; transform: translateY(0); }
+    .nav-link:hover span { visibility:hidden; transition-delay:0s; }
+
+    .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:18px; }
+    .service { background: linear-gradient(180deg,#0f2a44,#081826); border:1px solid rgba(255,255,255,0.04); padding:16px; border-radius:8px; box-shadow:0 8px 24px rgba(2,6,23,0.6); position:relative; color:#ffffff; }
+    .service::before { content: "⚙"; position:absolute; left:12px; top:12px; font-size:18px; color:#ffd07a; }
+    .service h4 { margin:0 0 8px 0; color:#ffd07a; }
+    .features-list li:nth-child(1)::before { content: "✔"; margin-right:8px; color:#28a745; }
+    .features-list li:nth-child(2)::before { content: "⚡"; margin-right:8px; color:#ffb400; }
+    .features-list li:nth-child(3)::before { content: "📱"; margin-right:8px; }
+    .features-list li:nth-child(4)::before { content: "🔁"; margin-right:8px; }
+    .contact { margin-top:22px; padding:14px; background: linear-gradient(180deg,#0b2636,#07202b); border:1px solid rgba(255,255,255,0.04); border-radius:8px; color:#ffffff; }
+    .label { display:block; margin-bottom:8px; font-weight:600; color:#ffffff; }
+    .skip-link { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+    .skip-link:focus { left:16px; top:16px; width:auto; height:auto; padding:8px 12px; background:#0057d9; color:#fff; border-radius:6px; text-decoration:none; }
+    .btn { display:inline-block; padding:10px 14px; background:#1f6feb; color:#fff; border-radius:6px; text-decoration:none; border:1px solid rgba(255,255,255,0.06); }
+    .btn.secondary { background:#27a35a; margin-left:8px; border:1px solid rgba(255,255,255,0.04); }
+    footer { margin-top:30px; color:#51607a; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <div class="container">
+    <header id="cabecalho">
+      <div class="container-header">
+        <h1 class="brand-title">Hiveryon</h1>
+        <nav class="nav-main">
+          <a class="nav-link" href="Trabalho.html" data-text="Início"><span>Início</span></a>
+          <a class="nav-link" href="Trabalho.html" data-text="Voltar"><span>Voltar</span></a>
+        </nav>
+      </div>
+      <p class="lead">Agência Hiveryon — design e desenvolvimento feitos para resultados digitais.</p>
+    </header>
+
+    <main>
+      <section class="services">
+        <div class="service">
+          <h4>Design de Produto</h4>
+          <p>Experiências visuais que aumentam a conversão e melhoram a jornada do usuário.</p>
+        </div>
+        <div class="service">
+          <h4>Front-end Moderno</h4>
+          <p>Sites, PWAs e componentes reutilizáveis com foco em performance.</p>
+        </div>
+        <div class="service">
+          <h4>Estratégia Digital</h4>
+          <p>Planejamento e execução para melhorar resultados e presença online.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Principais recursos</h3>
+        <ul class="features-list">
+          <li>Performance otimizada e SEO técnico</li>
+          <li>Design acessível e inclusivo</li>
+          <li>Desenvolvimento responsivo e escalável</li>
+          <li>Suporte, monitoramento e manutenção</li>
+        </ul>
+      </section>
+
+      <section id="contato" class="contact">
+        <h3>Contato</h3>
+        <form class="contact-form ajax-form" action="https://formspree.io/f/yourFormID" method="post">
+          <label class="label" for="nome-h">Nome</label>
+          <input id="nome-h" class="input-demo" name="nome" type="text" required placeholder="Seu nome completo">
+          <label class="label" for="email-h">E-mail</label>
+          <input id="email-h" class="input-demo" name="email" type="email" required placeholder="seu@exemplo.com">
+          <label class="label" for="mensagem-h">Mensagem</label>
+          <textarea id="mensagem-h" class="input-demo" name="mensagem" rows="4" required placeholder="Descreva seu projeto"></textarea>
+          <input type="hidden" name="_subject" value="Contato via Hiveryon - Sobre">
+          <div class="form-status" aria-live="polite"></div>
+          <p>
+            <button class="btn" type="submit">Enviar</button>
+            <a class="btn secondary" href="Trabalho.html">Voltar</a>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <nav class="nav-main footer-nav">
+        <a class="nav-link" href="Trabalho.html" data-text="Início"><span>Início</span></a>
+        <a class="nav-link" href="Trabalho.html" data-text="Voltar"><span>Voltar</span></a>
+      </nav>
+      <p style="margin-top:12px;color:rgba(230,240,255,0.9)">Hiveryon — exemplo criado para trabalho de HTML5 e CSS3.</p>
+    </footer>
+  </div>
+  <script>
+  // AJAX form handler (same behavior as Trabalho.html)
+  (function(){
+    function handleForm(form){
+      form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        const statusEl = form.querySelector('.form-status');
+        statusEl.textContent = 'Enviando...';
+        if(form.action.includes('yourFormID')){
+          statusEl.textContent = 'Substitua "yourFormID" no atributo action pelo seu ID do Formspree para envio real.';
+          return;
+        }
+        try{
+          const data = new FormData(form);
+          const resp = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+          if(resp.ok){ statusEl.textContent = 'Mensagem enviada — obrigado!'; form.reset(); }
+          else{ const json = await resp.json(); statusEl.textContent = (json && json.errors) ? json.errors.map(x=>x.message).join(', ') : 'Erro ao enviar mensagem.'; }
+        }catch(err){ statusEl.textContent = 'Erro de rede ao enviar. Tente novamente.'; }
+      });
+    }
+    document.addEventListener('DOMContentLoaded', function(){ document.querySelectorAll('.ajax-form').forEach(handleForm); });
+  })();
+  </script>
